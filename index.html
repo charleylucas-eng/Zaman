@@ -24,7 +24,7 @@
     }
     .hidden { display: none !important; }
     
-    /* TELA DE LOGIN INICIAL */
+    /* TELA DE LOGIN INICIAL LIMPA */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
@@ -104,16 +104,6 @@
       margin-top: 14px;
       display: inline-block;
     }
-    .test-box {
-      margin-top: 20px;
-      padding: 12px;
-      background: rgba(0,0,0,0.4);
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-      text-align: left;
-      font-size: 11px;
-      color: var(--muted);
-    }
 
     /* ESTRUTURA DO APP LOGADO */
     .app-container { padding-bottom: 85px; }
@@ -159,7 +149,7 @@
     .banner img { width: 84px; height: 84px; border-radius: 16px; border: 1px solid var(--gold); object-fit: contain; background: #000; flex-shrink: 0; }
     .badge { display: inline-block; background: rgba(212,175,55,0.18); color: var(--gold); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
 
-    /* GRADE DE 2 COLUNAS (ESTILO APP NATIVO) */
+    /* GRADE DE 2 COLUNAS */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .prod-card {
       background: var(--card);
@@ -216,7 +206,7 @@
     }
     .chip.active { background: var(--gold); color: #000; border-color: var(--gold); }
 
-    /* BARRA INFERIOR FIXA (ESTILO JOIAS VIP) */
+    /* BARRA INFERIOR FIXA */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -301,16 +291,19 @@
         <button class="btn-gold" onclick="fazerLogin()">Entrar</button>
         <button class="link-gold" onclick="trocarBoxAuth('boxEsqueci')">Esqueci a senha</button>
         <button class="btn-outline" onclick="trocarBoxAuth('boxCadastro')">Criar nova conta</button>
-
-        <div class="test-box">
-          <strong style="color:#D4AF37;">Contas para teste (Senha: 123456):</strong><br/>
-          • Admin: admin@zaman.com.br<br/>
-          • Gerente: gerente@zaman.com.br<br/>
-          • Vendedor: vendedor@zaman.com.br<br/>
-          • Cliente: cliente@zaman.com.br
-        </div>
       </div>
 
       <!-- ESQUECI A SENHA (COM CONFIRMAÇÃO DE CÓDIGO) -->
       <div id="boxEsqueci" class="hidden">
         <h3 style="color:var(--gold); margin-bottom:8px;">Recuperar Senha</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Escolha onde deseja receber o código de verificação:</p>
+        <div class="input-group">
+          <select id="recTipo">
+            <option value="email">Código por E-mail</option>
+            <option value="sms">Código por Telefone (SMS/WhatsApp)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <input type="text" id="recContato" placeholder="Digite seu e-mail ou telefone" />
+        </div>
+        <button class="btn-gold" onclick="enviarCodigo('recuperar')">Enviar Código</button>
