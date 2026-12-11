@@ -1,0 +1,23 @@
+workflows:
+  zaman-joias-android:
+    name: Build APK Zaman Joias
+    max_build_duration: 30
+    environment:
+      node: 20
+      java: 17
+    scripts:
+      - name: Instalar dependencias e preparar site
+        script: |
+          npm install
+          npm run build
+      - name: Configurar Android Capacitor
+        script: |
+          npx cap add android || true
+          npx cap sync android
+      - name: Gerar APK Debug
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/**/*.apk
