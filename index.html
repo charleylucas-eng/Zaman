@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zaman Joias | Acesso & Loja Oficial</title>
-  <meta name="description" content="Zaman Joias - Joalheria em Ouro 18k, Semijoias e Alianças. Compre online com segurança via PIX." />
+  <title>Zaman Joias | Ouro 18k, Semijoias & Alianças</title>
+  <meta name="description" content="Zaman Joias - Joalheria em Ouro 18k, Semijoias e Alianças em Goiânia e Rubiataba. Confira nosso estoque completo e compre via PIX." />
+  <meta name="keywords" content="Zaman Joias, Joalheria, Ouro 18k, Semijoias, Alianças, Goiânia, Rubiataba" />
   <script src="https://tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cloudflare.com" />
   <style>
@@ -18,140 +19,133 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== TELA INICIAL: LOGIN OBRIGATÓRIO ==================== -->
-  <section id="authScreen" class="flex-1 flex items-center justify-center p-4 bg-black">
-    <div class="card max-w-sm w-full p-7 shadow-2xl">
-      <!-- Logo Oficial no lugar do avatar -->
-      <div class="flex flex-col items-center mb-6">
-        <div class="w-28 h-28 rounded-2xl overflow-hidden border-2 border-[#D4AF37] bg-black flex items-center justify-center shadow-lg">
-          <img src="logo.png" onerror="this.src='https://placeholder.com'" alt="Zaman Joias" class="w-full h-full object-contain" />
-        </div>
-        <a href="https://instagram.com" target="_blank" class="text-xs text-gray-400 hover:text-[#D4AF37] mt-3 flex items-center gap-1">
-          <i class="fab fa-instagram gold-text"></i> @zamanjoias
-        </a>
-      </div>
-
-      <!-- FORMULÁRIO DE LOGIN -->
-      <div id="formLogin" class="space-y-4">
+  <!-- TOPO COM LOGO OFICIAL -->
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur border-b gold-border px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="logo.png" onerror="this.src='https://placeholder.com'" alt="Zaman Joias" class="w-12 h-12 rounded-xl object-contain border border-[#D4AF37] bg-black" />
         <div>
-          <label class="text-xs text-gray-400 block mb-1">Login (E-mail ou Telefone com DDD)</label>
-          <input type="text" id="authUser" placeholder="seuemail@exemplo.com ou 62999999999" class="w-full bg-zinc-900 border gold-border rounded-xl p-3 text-sm focus:outline-none focus:border-[#D4AF37]" />
-        </div>
-        <div>
-          <label class="text-xs text-gray-400 block mb-1">Senha</label>
-          <input type="password" id="authPass" placeholder="••••••••" class="w-full bg-zinc-900 border gold-border rounded-xl p-3 text-sm focus:outline-none focus:border-[#D4AF37]" />
-        </div>
-        <button onclick="fazerLogin()" class="w-full py-3 rounded-xl font-bold gold-bg text-sm tracking-wide uppercase shadow-md">
-          Entrar
-        </button>
-
-        <div class="flex items-center justify-between text-xs pt-2 border-t border-zinc-800">
-          <button onclick="mostrarTelaAuth('formEsqueci')" class="gold-text hover:underline font-medium">
-            Esqueci a senha
-          </button>
-          <button onclick="mostrarTelaAuth('formCadastro')" class="text-gray-300 hover:text-white font-medium">
-            Criar conta
-          </button>
+          <h1 class="text-base sm:text-lg font-bold tracking-wider gold-text uppercase">Zaman Joias</h1>
+          <a id="headerInstaLink" href="https://instagram.com" target="_blank" class="text-xs text-gray-400 hover:text-[#D4AF37] flex items-center gap-1">
+            <i class="fab fa-instagram gold-text"></i> @zamanjoias
+          </a>
         </div>
       </div>
 
-      <!-- FORMULÁRIO DE CADASTRO COM CONFIRMAÇÃO DE CÓDIGO -->
-      <div id="formCadastro" class="hidden space-y-3">
-        <h2 class="text-base font-bold gold-text text-center mb-2">Criar Nova Conta</h2>
-        <input type="text" id="cadNome" placeholder="Nome Completo" class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm" />
-        <input type="email" id="cadEmail" placeholder="Seu E-mail" class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm" />
-        <input type="tel" id="cadFone" placeholder="Telefone / WhatsApp (62) 9..." class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm" />
-        <input type="password" id="cadSenha" placeholder="Crie uma Senha" class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm" />
-        <button onclick="iniciarCadastro()" class="w-full py-2.5 rounded-xl font-bold gold-bg text-sm">
-          Enviar Código de Confirmação
+      <div class="flex items-center gap-2">
+        <button onclick="switchMode('vitrine')" class="px-3 py-1.5 rounded-lg text-xs font-semibold gold-bg">
+          <i class="fas fa-gem mr-1"></i> Loja
         </button>
-        <button onclick="mostrarTelaAuth('formLogin')" class="w-full text-xs text-gray-400 hover:text-white pt-1">
-          ← Voltar para o Login
+        <button onclick="abrirPainelGestao()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-gray-200 border gold-border">
+          <i class="fas fa-lock mr-1 gold-text"></i> Painel Gestão
         </button>
-      </div>
-
-      <!-- FORMULÁRIO ESQUECI A SENHA (PASSO 1: ESCOLHER E-MAIL OU TELEFONE) -->
-      <div id="formEsqueci" class="hidden space-y-3">
-        <h2 class="text-base font-bold gold-text text-center">Redefinir Senha</h2>
-        <p class="text-xs text-gray-400 text-center">Informe seu e-mail ou telefone cadastrado para receber o código de verificação.</p>
-        <select id="recTipo" class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm">
-          <option value="email">Receber código por E-mail</option>
-          <option value="sms">Receber código por Telefone (SMS/WhatsApp)</option>
-        </select>
-        <input type="text" id="recContato" placeholder="Digite seu e-mail ou telefone" class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm" />
-        <button onclick="enviarCodigoRecuperacao()" class="w-full py-2.5 rounded-xl font-bold gold-bg text-sm">
-          Enviar Código
+        <button onclick="toggleCart()" class="relative p-2 rounded-lg bg-zinc-800 border gold-border text-[#D4AF37]">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-[#D4AF37] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
         </button>
-        <button onclick="mostrarTelaAuth('formLogin')" class="w-full text-xs text-gray-400 hover:text-white pt-1">
-          ← Voltar para o Login
-        </button>
-      </div>
-
-      <!-- CONFIRMAÇÃO DE CÓDIGO (6 DÍGITOS) + NOVA SENHA -->
-      <div id="formCodigo" class="hidden space-y-3">
-        <h2 class="text-base font-bold gold-text text-center">Confirmação de Segurança</h2>
-        <p id="msgCodigoEnviado" class="text-xs text-gray-300 text-center bg-zinc-900 p-2 rounded-lg border gold-border"></p>
-        <input type="text" id="inputCodigo" maxlength="6" placeholder="Código de 6 dígitos" class="w-full bg-zinc-900 border gold-border rounded-xl p-3 text-center text-lg tracking-widest font-bold" />
-        <div id="boxNovaSenha" class="hidden">
-          <input type="password" id="novaSenhaInput" placeholder="Digite sua Nova Senha" class="w-full bg-zinc-900 border gold-border rounded-xl p-2.5 text-sm" />
-        </div>
-        <button onclick="validarCodigo()" class="w-full py-2.5 rounded-xl font-bold gold-bg text-sm">
-          Confirmar Código
-        </button>
-        <button onclick="mostrarTelaAuth('formLogin')" class="w-full text-xs text-gray-400 hover:text-white pt-1">
-          Cancelar
+        <button id="btnSairHeader" onclick="sairDaConta()" title="Sair da conta" class="hidden p-2 rounded-lg bg-red-950/70 border border-red-800 text-red-400 text-xs">
+          <i class="fas fa-sign-out-alt"></i>
         </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ==================== SISTEMA LOGADO (APP & SITE) ==================== -->
-  <div id="appSystem" class="hidden flex-1 flex flex-col">
-    <header class="sticky top-0 z-40 bg-black/95 backdrop-blur border-b gold-border px-4 py-3">
-      <div class="max-w-7xl mx-auto flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <img src="logo.png" onerror="this.src='https://placeholder.com'" alt="Zaman Joias" class="w-11 h-11 rounded-xl object-contain border border-[#D4AF37] bg-black" />
-          <div>
-            <h1 class="text-base font-bold tracking-wider gold-text uppercase">Zaman Joias</h1>
-            <span id="userHeaderInfo" class="text-[11px] text-gray-400 block">Cliente Conectado</span>
-          </div>
+  <!-- ==================== MODO 1: VITRINE / LOJA ABERTA ==================== -->
+  <main id="viewVitrine" class="flex-1 max-w-7xl w-full mx-auto p-4">
+    <!-- Banner Principal com Logo Grande -->
+    <div class="card p-6 mb-6 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-[#D4AF37] bg-black flex-shrink-0 flex items-center justify-center shadow-lg">
+          <img src="logo.png" onerror="this.src='https://placeholder.com'" alt="Logo Zaman Joias" class="w-full h-full object-contain" />
         </div>
-
-        <div class="flex items-center gap-2">
-          <button onclick="switchMode('vitrine')" class="px-3 py-1.5 rounded-lg text-xs font-semibold gold-bg">
-            <i class="fas fa-gem mr-1"></i> Loja
-          </button>
-          <button id="btnPainelGestao" onclick="switchMode('gestao')" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-gray-200 border gold-border">
-            <i class="fas fa-cog mr-1 gold-text"></i> Gestão
-          </button>
-          <button onclick="toggleCart()" class="relative p-2 rounded-lg bg-zinc-800 border gold-border text-[#D4AF37]">
-            <i class="fas fa-shopping-bag"></i>
-            <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-[#D4AF37] text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
-          </button>
-          <button onclick="sairDoApp()" title="Sair da conta" class="p-2 rounded-lg bg-red-950/60 border border-red-800 text-red-400 text-xs">
-            <i class="fas fa-sign-out-alt"></i>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- VITRINE / LOJA -->
-    <main id="viewVitrine" class="flex-1 max-w-7xl w-full mx-auto p-4">
-      <div class="card p-5 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <span class="text-xs uppercase tracking-widest gold-text font-semibold">Coleção Exclusiva</span>
-          <h2 class="text-xl font-bold mt-1">Ouro 18k & Semijoias com Garantia</h2>
-          <p class="text-xs text-gray-400 mt-1">Compra segura autenticada com pagamento instantâneo via PIX.</p>
+          <span class="text-xs uppercase tracking-widest gold-text font-semibold">Joalheria Oficial • Estoque Online</span>
+          <h2 class="text-2xl font-bold mt-1">Ouro 18k, Semijoias & Alianças</h2>
+          <p class="text-sm text-gray-400 mt-1">Explore todas as peças disponíveis em nosso estoque em tempo real. Faça login apenas na hora de finalizar sua compra via PIX.</p>
+          <p id="statusClienteLogado" class="text-xs text-emerald-400 mt-1 font-medium"></p>
         </div>
-        <a href="https://instagram.com" target="_blank" class="px-4 py-2 rounded-xl border gold-border text-xs font-semibold hover:bg-zinc-900 flex items-center gap-2">
-          <i class="fab fa-instagram text-base gold-text"></i> @zamanjoias
+      </div>
+
+      <div class="flex flex-col gap-2 w-full md:w-auto">
+        <a id="bannerInstaLink" href="https://instagram.com" target="_blank" class="px-4 py-2.5 rounded-xl border gold-border text-xs font-semibold hover:bg-zinc-900 flex items-center justify-center gap-2">
+          <i class="fab fa-instagram text-base gold-text"></i> Seguir @zamanjoias
         </a>
+        <button id="btnEntrarTopo" onclick="abrirModalAuth('compra')" class="px-4 py-2.5 rounded-xl gold-bg text-xs font-bold flex items-center justify-center gap-2">
+          <i class="fas fa-user-shield"></i> Entrar / Cadastrar Conta
+        </button>
       </div>
+    </div>
 
-      <div class="flex gap-2 overflow-x-auto pb-3 mb-4 text-xs">
-        <button onclick="filterStore('Todos')" class="px-3 py-1.5 rounded-full gold-bg font-semibold">Todos</button>
-        <button onclick="filterStore('Ouro 18k')" class="px-3 py-1.5 rounded-full bg-zinc-800 border gold-border">Ouro 18k</button>
-        <button onclick="filterStore('Semijoias')" class="px-3 py-1.5 rounded-full bg-zinc-800 border gold-border">Semijoias</button>
-        <button onclick="filterStore('Alianças')" class="px-3 py-1.5 rounded-full bg-zinc-800 border gold-border">Alianças</button>
+    <!-- Barra de Busca e Filtro -->
+    <div class="flex flex-col sm:flex-row justify-between gap-3 mb-5">
+      <div class="flex gap-2 overflow-x-auto pb-1 text-xs">
+        <button onclick="filterStore('Todos')" class="px-3.5 py-2 rounded-full gold-bg font-semibold">Todas as Peças</button>
+        <button onclick="filterStore('Ouro 18k')" class="px-3.5 py-2 rounded-full bg-zinc-800 border gold-border">Ouro 18k</button>
+        <button onclick="filterStore('Semijoias')" class="px-3.5 py-2 rounded-full bg-zinc-800 border gold-border">Semijoias</button>
+        <button onclick="filterStore('Alianças')" class="px-3.5 py-2 rounded-full bg-zinc-800 border gold-border">Alianças</button>
       </div>
+      <input type="text" id="searchStore" oninput="renderStore()" placeholder="Buscar peça no estoque..." class="bg-zinc-900 border gold-border rounded-xl px-3 py-2 text-xs w-full sm:w-64" />
+    </div>
 
+    <!-- Vitrine Completa com Estoque Visível -->
+    <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+  </main>
+
+  <!-- ==================== MODO 2: PAINEL DE GESTÃO ==================== -->
+  <section id="viewGestao" class="hidden flex-1 max-w-7xl w-full mx-auto p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b gold-border">
+      <div>
+        <span id="roleBadge" class="text-xs px-2.5 py-1 rounded gold-bg font-bold uppercase">ADMIN</span>
+        <h2 class="text-xl font-bold mt-1">Painel de Controle Zaman Joias</h2>
+      </div>
+      <button onclick="switchMode('vitrine')" class="text-xs px-3 py-1.5 rounded bg-zinc-800 border gold-border text-gray-200">← Voltar para Loja</button>
+    </div>
+
+    <!-- Cards Resumo -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="card p-4"><p class="text-xs text-gray-400">Faturamento Total</p><h3 id="statFaturamento" class="text-xl font-bold gold-text mt-1">R$ 0,00</h3></div>
+      <div class="card p-4"><p class="text-xs text-gray-400">Vendas Realizadas</p><h3 id="statVendas" class="text-xl font-bold text-white mt-1">0</h3></div>
+      <div class="card p-4"><p class="text-xs text-gray-400">Peças em Estoque</p><h3 id="statEstoque" class="text-xl font-bold text-white mt-1">0</h3></div>
+      <div class="card p-4"><p class="text-xs text-gray-400">Clientes Cadastrados</p><h3 id="statClientes" class="text-xl font-bold text-white mt-1">0</h3></div>
+    </div>
+
+    <!-- Abas do Sistema + Engrenagem -->
+    <div class="flex gap-2 overflow-x-auto pb-3 mb-4 text-xs font-semibold">
+      <button onclick="openTab('tabEstoque')" class="px-4 py-2 rounded-lg gold-bg">📦 Estoque & Peças</button>
+      <button onclick="openTab('tabVendas')" class="px-4 py-2 rounded-lg bg-zinc-800 border gold-border">💰 Vendas / PIX</button>
+      <button onclick="openTab('tabClientes')" class="px-4 py-2 rounded-lg bg-zinc-800 border gold-border">👥 Clientes</button>
+      <button onclick="openTab('tabVendedores')" class="px-4 py-2 rounded-lg bg-zinc-800 border gold-border">🏅 Vendedores</button>
+      <button onclick="openTab('tabEngrenagem')" class="px-4 py-2 rounded-lg bg-zinc-800 border gold-border">
+        <i class="fas fa-cog gold-text mr-1"></i> Configurações Loja
+      </button>
+    </div>
+
+    <!-- ABA ESTOQUE -->
+    <div id="tabEstoque" class="tab-content card p-4">
+      <h3 class="font-bold gold-text mb-3">Cadastrar Nova Joia no Estoque</h3>
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-2 mb-4">
+        <input id="pNome" placeholder="Nome da peça" class="bg-zinc-900 border gold-border rounded p-2 text-sm" />
+        <select id="pCat" class="bg-zinc-900 border gold-border rounded p-2 text-sm">
+          <option value="Ouro 18k">Ouro 18k</option>
+          <option value="Semijoias">Semijoias</option>
+          <option value="Alianças">Alianças</option>
+        </select>
+        <input id="pPreco" type="number" placeholder="Preço Venda (R$)" class="bg-zinc-900 border gold-border rounded p-2 text-sm" />
+        <input id="pQtd" type="number" placeholder="Qtd Estoque" class="bg-zinc-900 border gold-border rounded p-2 text-sm" />
+        <input id="pImg" placeholder="Link da Foto (Opcional)" class="bg-zinc-900 border gold-border rounded p-2 text-sm" />
+        <button onclick="addProduto()" class="gold-bg font-bold rounded p-2 text-sm">+ Adicionar Peça</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="text-xs text-gray-400 border-b gold-border">
+            <tr><th class="py-2">Peça</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ação</th></tr>
+          </thead>
+          <tbody id="listaEstoque"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ABA VENDAS -->
+    <div id="tabVendas" class="tab-content hidden card p-4">
+      <h3 class="font-bold gold-text mb-3">Histórico de Vendas & Pedidos PIX</h3>
+      <div class="overflow-x-auto">
