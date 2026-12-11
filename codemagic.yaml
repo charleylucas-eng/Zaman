@@ -11,9 +11,10 @@ workflows:
         script: |
           npm install
           npm run build
-      - name: Configurar Android Capacitor
+      - name: Configurar Android Capacitor e Icones
         script: |
           npx cap add android || true
+          npx capacitor-assets generate --android --iconBackgroundColor '#0B0B0C' --splashBackgroundColor '#0B0B0C'
           npx cap sync android
       - name: Gerar APK Debug
         script: |
