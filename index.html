@@ -42,7 +42,6 @@
 </head>
 <body>
 
-  <!-- TELA INICIAL: LOGO + LOGIN + SENHA -->
   <div id="telaAuth" class="auth-wrap">
     <div class="auth-card">
       <img src="logo.png" alt="Zaman Joias" class="auth-logo" />
@@ -50,17 +49,17 @@
       <div id="boxLogin">
         <div class="fg"><label>Login (E-mail ou Telefone)</label><input type="text" id="loginUser" placeholder="E-mail ou telefone" /></div>
         <div class="fg"><label>Senha</label><input type="password" id="loginPass" placeholder="••••••••" /></div>
-        <button type="button" class="btn" onclick="fazerLogin()">Entrar</button>
-        <button type="button" class="lnk" onclick="abrirAuthBox('boxEsqueci')">Esqueci a senha</button>
-        <button type="button" class="btn-out" onclick="abrirAuthBox('boxCadastro')">Criar nova conta</button>
+        <button type="button" class="btn" id="btnEntrar">Entrar</button>
+        <button type="button" class="lnk" id="btnEsqueci">Esqueci a senha</button>
+        <button type="button" class="btn-out" id="btnCriarConta">Criar nova conta</button>
       </div>
 
       <div id="boxEsqueci" class="hidden">
         <h3 style="color:var(--gold);margin-bottom:8px;">Recuperar Senha</h3>
         <div class="fg"><select id="recTipo"><option value="email">Código por E-mail</option><option value="sms">Código por Telefone</option></select></div>
         <div class="fg"><input type="text" id="recContato" placeholder="Digite seu e-mail ou telefone" /></div>
-        <button type="button" class="btn" onclick="gerarCod('rec')">Enviar Código</button>
-        <button type="button" class="lnk" onclick="abrirAuthBox('boxLogin')">← Voltar</button>
+        <button type="button" class="btn" id="btnEnviarRec">Enviar Código</button>
+        <button type="button" class="lnk" id="btnVoltar1">← Voltar</button>
       </div>
 
       <div id="boxCadastro" class="hidden">
@@ -69,8 +68,8 @@
         <div class="fg"><input type="email" id="cadEmail" placeholder="E-mail" /></div>
         <div class="fg"><input type="tel" id="cadFone" placeholder="Telefone com DDD" /></div>
         <div class="fg"><input type="password" id="cadSenha" placeholder="Crie uma Senha" /></div>
-        <button type="button" class="btn" onclick="gerarCod('cad')">Enviar Código de Confirmação</button>
-        <button type="button" class="lnk" onclick="abrirAuthBox('boxLogin')">← Voltar</button>
+        <button type="button" class="btn" id="btnEnviarCad">Enviar Código de Confirmação</button>
+        <button type="button" class="lnk" id="btnVoltar2">← Voltar</button>
       </div>
 
       <div id="boxCodigo" class="hidden">
@@ -78,52 +77,51 @@
         <p id="infoCod" style="font-size:12px;background:#000;padding:10px;border-radius:10px;margin-bottom:10px;border:1px solid var(--border);"></p>
         <div class="fg"><input type="text" id="inpCod" maxlength="6" placeholder="Código 6 dígitos" style="text-align:center;font-size:18px;letter-spacing:3px;font-weight:bold;" /></div>
         <div id="grpNovaSenha" class="fg hidden"><input type="password" id="inpNovaSenha" placeholder="Nova Senha" /></div>
-        <button type="button" class="btn" onclick="validarCod()">Confirmar</button>
-        <button type="button" class="lnk" onclick="abrirAuthBox('boxLogin')">Cancelar</button>
+        <button type="button" class="btn" id="btnValidarCod">Confirmar</button>
+        <button type="button" class="lnk" id="btnVoltar3">Cancelar</button>
       </div>
     </div>
   </div>
 
-  <!-- APP LOGADO -->
   <div id="telaApp" class="app hidden">
     <div class="top">
       <div class="brand"><img src="logo.png" alt="Z" /><span>Zaman Joias</span></div>
       <div style="display:flex;gap:8px;align-items:center;">
         <a href="https://instagram.com" target="_blank" style="color:var(--gold);font-size:12px;text-decoration:none;font-weight:700;">@zamanjoias</a>
-        <button id="btnTopGestao" type="button" class="hidden" style="background:var(--gold);color:#000;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;" onclick="irAba('abaGestao')">⚙ Gestão</button>
+        <button id="btnTopGestao" type="button" class="hidden" style="background:var(--gold);color:#000;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;">⚙ Gestão</button>
       </div>
     </div>
 
-    <!-- INÍCIO -->
     <div id="abaInicio" class="view sec">
       <div class="box row" style="background:linear-gradient(135deg,#1E1A10,#121214);">
         <div>
           <span style="font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase;">Coleção Oficial</span>
           <h2 style="font-size:17px;margin:4px 0;">Ouro 18k & Semijoias</h2>
           <p style="font-size:12px;color:var(--muted);">Estoque atualizado com PIX instantâneo.</p>
-          <button type="button" class="btn" style="width:auto;padding:8px 14px;font-size:12px;margin-top:8px;" onclick="irAba('abaLoja')">Ver Loja</button>
+          <button type="button" class="btn" id="btnIrLoja1" style="width:auto;padding:8px 14px;font-size:12px;margin-top:8px;">Ver Loja</button>
         </div>
         <img src="logo.png" style="width:76px;height:76px;border-radius:14px;border:1px solid var(--gold);background:#000;object-fit:contain;" />
       </div>
-      <div class="row" style="margin-bottom:10px;"><strong style="font-size:15px;">Destaques</strong><button type="button" class="lnk" style="margin:0;" onclick="irAba('abaLoja')">Ver tudo →</button></div>
+      <div class="row" style="margin-bottom:10px;"><strong style="font-size:15px;">Destaques</strong><button type="button" class="lnk" id="btnIrLoja2" style="margin:0;">Ver tudo →</button></div>
       <div id="gridDestaque" class="grid2"></div>
     </div>
 
-    <!-- LOJA -->
     <div id="abaLoja" class="view sec hidden">
       <div class="row" style="margin-bottom:10px;"><h3>Loja & Estoque</h3><span id="txtQtdLoja" style="font-size:12px;color:var(--muted);">0 peças</span></div>
-      <div class="fg"><input type="text" id="txtBusca" oninput="renderLoja()" placeholder="Buscar peça..." /></div>
-      <div class="chips">
-        <button type="button" class="chip active" onclick="setCat('Todos',this)">Tudo</button>
-        <button type="button" class="chip" onclick="setCat('Ouro 18k',this)">Ouro 18k</button>
-        <button type="button" class="chip" onclick="setCat('Semijoias',this)">Semijoias</button>
-        <button type="button" class="chip" onclick="setCat('Alianças',this)">Alianças</button>
+      <div class="fg"><input type="text" id="txtBusca" placeholder="Buscar peça..." /></div>
+      <div class="chips" id="chipsCat">
+        <button type="button" class="chip active" data-cat="Todos">Tudo</button>
+        <button type="button" class="chip" data-cat="Ouro 18k">Ouro 18k</button>
+        <button type="button" class="chip" data-cat="Semijoias">Semijoias</button>
+        <button type="button" class="chip" data-cat="Alianças">Alianças</button>
       </div>
       <div id="gridLoja" class="grid2"></div>
     </div>
 
-    <!-- SACOLA -->
     <div id="abaSacola" class="view sec hidden">
       <h3 style="margin-bottom:12px;">Sua Sacola</h3>
       <div id="listaSacola"></div>
       <div id="boxCheckout" class="box hidden">
+        <div class="row" style="margin-bottom:10px;"><strong>Total:</strong><strong id="txtTotal" style="color:var(--gold);font-size:18px;">R$ 0,00</strong></div>
+        <div class="fg"><label>Vendedor (Opcional)</label><select id="selVend"><option value="Compra Direta no App">Compra Direta no App</option></select></div>
+        <button type="button" class="btn" id="btnGerarPix">Gerar QR Code PIX</button>
