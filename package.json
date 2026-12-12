@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Sistema e Loja Zaman Joias",
   "scripts": {
-    "build": "mkdir -p www assets && cp index.html logo.png www/ && cp logo.png assets/icon-only.png && cp logo.png assets/icon-foreground.png && cp logo.png assets/icon-background.png && cp logo.png assets/splash.png"
+    "build": "mkdir -p www assets && base64 -d index.b64 > www/index.html && cp www/index.html index.html && cp logo.png www/ && cp logo.png assets/icon-only.png && cp logo.png assets/icon-foreground.png && cp logo.png assets/icon-background.png && cp logo.png assets/splash.png"
   },
   "dependencies": {
     "@capacitor/android": "^6.0.0",
