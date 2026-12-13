@@ -6,27 +6,95 @@
   <title>Zaman Joias</title>
 </head>
 <body style="margin:0;background:#0B0B0C;color:#F5F5F7;font-family:sans-serif;">
-  <div id="app"></div>
+
+  <!-- TELA DE LOGIN -->
+  <div id="telaAuth" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:100%;max-width:360px;background:#161618;border:1px solid #8A6E24;border-radius:24px;padding:28px 22px;text-align:center;">
+      <img src="logo.png" alt="Zaman Joias" style="width:115px;height:115px;object-fit:contain;border-radius:22px;border:2px solid #D4AF37;background:#000;margin:0 auto 20px;display:block;padding:6px;" />
+
+      <div id="boxLogin">
+        <input id="loginUser" type="text" placeholder="Login (E-mail ou Telefone)" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;font-size:14px;margin-bottom:10px;" />
+        <input id="loginPass" type="password" placeholder="Senha" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;font-size:14px;margin-bottom:12px;" />
+        <button id="btnEntrar" type="button" style="width:100%;background:#D4AF37;color:#0B0B0C;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;">ENTRAR</button>
+        <br />
+        <button id="btnEsqueci" type="button" style="background:none;border:none;color:#D4AF37;font-size:13px;font-weight:600;cursor:pointer;margin-top:14px;">Esqueci a senha</button>
+        <button id="btnNovaConta" type="button" style="width:100%;background:transparent;color:#F5F5F7;border:1px solid #8A6E24;border-radius:12px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;margin-top:10px;">Criar nova conta</button>
+      </div>
+
+      <div id="boxEsqueci" style="display:none;">
+        <h3 style="color:#D4AF37;margin:0 0 10px;">Recuperar Senha</h3>
+        <select id="recTipo" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:10px;">
+          <option value="email">Código por E-mail</option>
+          <option value="sms">Código por Telefone</option>
+        </select>
+        <input id="recContato" type="text" placeholder="Digite seu e-mail ou telefone" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:10px;" />
+        <button id="btnEnviarRec" type="button" style="width:100%;background:#D4AF37;color:#0B0B0C;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;">ENVIAR CÓDIGO</button>
+        <br />
+        <button id="btnVoltar1" type="button" style="background:none;border:none;color:#D4AF37;font-size:13px;cursor:pointer;margin-top:12px;">Voltar</button>
+      </div>
+
+      <div id="boxCadastro" style="display:none;">
+        <h3 style="color:#D4AF37;margin:0 0 10px;">Criar Conta</h3>
+        <input id="cadNome" type="text" placeholder="Nome Completo" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:8px;" />
+        <input id="cadEmail" type="email" placeholder="E-mail" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:8px;" />
+        <input id="cadFone" type="tel" placeholder="Telefone com DDD" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:8px;" />
+        <input id="cadSenha" type="password" placeholder="Crie uma Senha" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:10px;" />
+        <button id="btnEnviarCad" type="button" style="width:100%;background:#D4AF37;color:#0B0B0C;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;">ENVIAR CÓDIGO</button>
+        <br />
+        <button id="btnVoltar2" type="button" style="background:none;border:none;color:#D4AF37;font-size:13px;cursor:pointer;margin-top:12px;">Voltar</button>
+      </div>
+
+      <div id="boxCodigo" style="display:none;">
+        <h3 style="color:#D4AF37;margin:0 0 8px;">Confirmação</h3>
+        <p id="infoCodigo" style="font-size:12px;background:#000;padding:10px;border-radius:10px;border:1px solid #8A6E24;margin-bottom:10px;"></p>
+        <input id="inpCodigo" type="text" maxlength="6" placeholder="Código 6 dígitos" style="width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;font-size:18px;text-align:center;margin-bottom:10px;" />
+        <input id="inpNovaSenha" type="password" placeholder="Nova Senha" style="display:none;width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:10px;" />
+        <button id="btnConfirmarCod" type="button" style="width:100%;background:#D4AF37;color:#0B0B0C;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;">CONFIRMAR</button>
+        <br />
+        <button id="btnVoltar3" type="button" style="background:none;border:none;color:#D4AF37;font-size:13px;cursor:pointer;margin-top:12px;">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA DO SISTEMA INTERNO -->
+  <div id="telaApp" style="display:none;padding-bottom:75px;">
+    <div style="position:sticky;top:0;background:#0B0B0C;border-bottom:1px solid #8A6E24;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:800;color:#D4AF37;">
+        <img src="logo.png" alt="Z" style="width:32px;height:32px;border-radius:8px;border:1px solid #D4AF37;background:#000;object-fit:contain;" />
+        <span>ZAMAN JOIAS</span>
+      </div>
+      <button id="btnTopGestao" type="button" style="display:none;background:#D4AF37;color:#000;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">Gestão</button>
+    </div>
+    <div id="secConteudo" style="max-width:540px;margin:0 auto;padding:16px;"></div>
+    <div style="position:fixed;bottom:0;left:0;right:0;background:#111113;border-top:1px solid #8A6E24;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;">
+      <button id="navInicio" type="button" style="background:none;border:none;color:#D4AF37;font-size:12px;font-weight:700;cursor:pointer;">Início</button>
+      <button id="navLoja" type="button" style="background:none;border:none;color:#9CA3AF;font-size:12px;font-weight:700;cursor:pointer;">Loja</button>
+      <button id="navSacola" type="button" style="background:none;border:none;color:#9CA3AF;font-size:12px;font-weight:700;cursor:pointer;">Sacola</button>
+      <button id="navConta" type="button" style="background:none;border:none;color:#9CA3AF;font-size:12px;font-weight:700;cursor:pointer;">Conta</button>
+    </div>
+  </div>
+
   <script>
-    var CONTAS = [
+    var TESTES = [
       { nome: "Gerente Zaman", email: "gerente@zaman.com.br", fone: "62900000001", senha: "123456", role: "gerente" },
       { nome: "Vendedor Zaman", email: "vendedor@zaman.com.br", fone: "62900000002", senha: "123456", role: "vendedor" },
       { nome: "Cliente Teste", email: "cliente@zaman.com.br", fone: "62900000003", senha: "123456", role: "cliente" }
     ];
-
-    var db = JSON.parse(localStorage.getItem("zm_final_11")) || {
+    var db = JSON.parse(localStorage.getItem("zm_clean_db")) || {
       cfg: { pix: "45960632000135", cid: "GOIANIA", wpp: "5562994599294", mail: "admin@zaman.com.br", pass: "123456" },
-      users: new Array(), prods: new Array(), vends: new Array(), vendas: new Array()
+      users: [], prods: [], vends: [], vendas: []
     };
+    var user = JSON.parse(localStorage.getItem("zm_clean_usr")) || null;
+    var aba = "inicio", sub = "est", cart = [], pend = null, pixCode = "";
 
-    var user = JSON.parse(localStorage.getItem("zm_u_11")) || null;
-    var tela = "login", aba = "inicio", sub = "est", cat = "Todos", busca = "", cart = new Array(), pend = null, pixTxt = "";
-
-    function save() {
-      localStorage.setItem("zm_final_11", JSON.stringify(db));
-      render();
+    function saveDb() { localStorage.setItem("zm_clean_db", JSON.stringify(db)); }
+    function showAuthBox(id) {
+      document.getElementById("boxLogin").style.display = "none";
+      document.getElementById("boxEsqueci").style.display = "none";
+      document.getElementById("boxCadastro").style.display = "none";
+      document.getElementById("boxCodigo").style.display = "none";
+      document.getElementById(id).style.display = "block";
     }
-
     function el(tag, css, txt) {
       var e = document.createElement(tag);
       if (css) e.style.cssText = css;
@@ -34,34 +102,70 @@
       return e;
     }
 
-    function inp(ph, tp, val) {
-      var i = el("input", "width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;font-size:14px;margin-bottom:10px;outline:none;");
-      i.placeholder = ph || "";
-      i.type = tp || "text";
-      if (val !== undefined) i.value = val;
-      return i;
-    }
+    document.getElementById("btnEsqueci").onclick = function() { showAuthBox("boxEsqueci"); };
+    document.getElementById("btnNovaConta").onclick = function() { showAuthBox("boxCadastro"); };
+    document.getElementById("btnVoltar1").onclick = function() { showAuthBox("boxLogin"); };
+    document.getElementById("btnVoltar2").onclick = function() { showAuthBox("boxLogin"); };
+    document.getElementById("btnVoltar3").onclick = function() { showAuthBox("boxLogin"); };
 
-    function btn(txt, fn, bg, col) {
-      var b = el("button", "width:100%;border:none;border-radius:12px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;text-transform:uppercase;margin-top:6px;background:" + (bg || "#D4AF37") + ";color:" + (col || "#0B0B0C") + ";", txt);
-      b.type = "button";
-      b.onclick = fn;
-      return b;
-    }
+    document.getElementById("btnEnviarRec").onclick = function() {
+      var d = document.getElementById("recContato").value.trim();
+      if (!d) return alert("Informe e-mail ou telefone.");
+      var cod = String(Math.floor(100000 + Math.random() * 900000));
+      pend = { tipo: "rec", cod: cod, dst: d };
+      document.getElementById("infoCodigo").textContent = "Código para " + d + ": " + cod;
+      document.getElementById("inpNovaSenha").style.display = "block";
+      showAuthBox("boxCodigo");
+    };
 
-    function lnk(txt, fn) {
-      var b = el("button", "background:none;border:none;color:#D4AF37;font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;display:inline-block;", txt);
-      b.type = "button";
-      b.onclick = fn;
-      return b;
-    }
+    document.getElementById("btnEnviarCad").onclick = function() {
+      var n = document.getElementById("cadNome").value.trim();
+      var e = document.getElementById("cadEmail").value.trim();
+      var f = document.getElementById("cadFone").value.trim();
+      var s = document.getElementById("cadSenha").value.trim();
+      if (!n || (!e && !f) || !s) return alert("Preencha todos os campos.");
+      var cod = String(Math.floor(100000 + Math.random() * 900000));
+      pend = { tipo: "cad", cod: cod, dados: { nome: n, email: e, fone: f, senha: s, role: "cliente" } };
+      document.getElementById("infoCodigo").textContent = "Código para " + (e || f) + ": " + cod;
+      document.getElementById("inpNovaSenha").style.display = "none";
+      showAuthBox("boxCodigo");
+    };
 
-    function opt(sel, val, txt) {
-      var o = document.createElement("option");
-      o.value = val;
-      o.textContent = txt;
-      sel.appendChild(o);
-    }
+    document.getElementById("btnConfirmarCod").onclick = function() {
+      var dig = document.getElementById("inpCodigo").value.trim();
+      if (!pend || dig !== pend.cod) return alert("Código incorreto!");
+      if (pend.tipo === "cad") {
+        db.users.push(pend.dados); user = pend.dados;
+        localStorage.setItem("zm_clean_usr", JSON.stringify(user));
+        saveDb(); pend = null; iniciarApp();
+      } else {
+        var ns = document.getElementById("inpNovaSenha").value.trim();
+        if (!ns) return alert("Digite a nova senha.");
+        if (pend.dst.toLowerCase() === db.cfg.mail.toLowerCase()) db.cfg.pass = ns;
+        else { var u = db.users.find(function(x) { return x.email === pend.dst || x.fone === pend.dst; }); if (u) u.senha = ns; }
+        saveDb(); pend = null; alert("Senha alterada!"); showAuthBox("boxLogin");
+      }
+    };
+
+    document.getElementById("btnEntrar").onclick = function() {
+      var u = document.getElementById("loginUser").value.trim().toLowerCase();
+      var p = document.getElementById("loginPass").value.trim();
+      if (u === db.cfg.mail.toLowerCase() && p === db.cfg.pass) {
+        user = { nome: "Administrador Zaman", email: db.cfg.mail, role: "admin" };
+      } else {
+        var found = TESTES.concat(db.users).find(function(x) { return ((x.email && x.email.toLowerCase() === u) || x.fone === u) && x.senha === p; });
+        if (!found) return alert("Login ou senha inválidos!");
+        user = found;
+      }
+      localStorage.setItem("zm_clean_usr", JSON.stringify(user));
+      iniciarApp();
+    };
+
+    document.getElementById("navInicio").onclick = function() { aba = "inicio"; desenharAba(); };
+    document.getElementById("navLoja").onclick = function() { aba = "loja"; desenharAba(); };
+    document.getElementById("navSacola").onclick = function() { aba = "sacola"; desenharAba(); };
+    document.getElementById("navConta").onclick = function() { aba = "conta"; desenharAba(); };
+    document.getElementById("btnTopGestao").onclick = function() { aba = "gestao"; desenharAba(); };
 
     function crc16(s) {
       var c = 65535;
@@ -72,187 +176,150 @@
       return (c & 65535).toString(16).toUpperCase().padStart(4, "0");
     }
 
-    function gerarPix() {
-      var tot = cart.reduce(function(a, b) { return a + Number(b.preco); }, 0);
-      var f = function(i, v) { return i + v.length.toString().padStart(2, "0") + v; };
+    function criarPix(valor) {
+      var f = function(i, v) { return i + String(v.length).padStart(2, "0") + v; };
       var m = f("26", f("00", "br.gov.bcb.pix") + f("01", db.cfg.pix.trim()));
-      var b = "000201" + m + f("52", "0000") + f("53", "986") + f("54", tot.toFixed(2)) + f("58", "BR") + f("59", "ZAMAN JOIAS LTDA") + f("60", db.cfg.cid.substring(0, 15).toUpperCase()) + f("62", f("05", "ZAMANJOIAS")) + "6304";
-      pixTxt = b + crc16(b);
-      render();
+      var b = "000201" + m + f("52", "0000") + f("53", "986") + f("54", valor.toFixed(2)) + f("58", "BR") + f("59", "ZAMAN JOIAS LTDA") + f("60", db.cfg.cid.substring(0, 15).toUpperCase()) + f("62", f("05", "ZAMANJOIAS")) + "6304";
+      return b + crc16(b);
     }
-    function render() {
-      var root = document.getElementById("app");
-      root.innerHTML = "";
 
+    function iniciarApp() {
       if (!user) {
-        var wrap = el("div", "min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0B0B0C;");
-        var card = el("div", "width:100%;max-width:360px;background:#161618;border:1px solid #8A6E24;border-radius:24px;padding:28px 22px;text-align:center;");
-        var logo = el("img", "width:115px;height:115px;object-fit:contain;border-radius:22px;border:2px solid #D4AF37;background:#000;margin:0 auto 20px;display:block;padding:6px;");
-        logo.src = "logo.png";
-        card.appendChild(logo);
-
-        if (tela === "login") {
-          var iU = inp("Login (E-mail ou Telefone)");
-          var iP = inp("Senha", "password");
-          card.appendChild(iU);
-          card.appendChild(iP);
-          card.appendChild(btn("Entrar", function() {
-            var u = iU.value.trim().toLowerCase();
-            var p = iP.value.trim();
-            if (u === db.cfg.mail.toLowerCase() && p === db.cfg.pass) {
-              user = { nome: "Administrador Zaman", email: db.cfg.mail, role: "admin" };
-            } else {
-              var ok = CONTAS.concat(db.users).find(function(x) {
-                return ((x.email && x.email.toLowerCase() === u) || x.fone === u) && x.senha === p;
-              });
-              if (!ok) return alert("Login ou senha incorretos!");
-              user = ok;
-            }
-            localStorage.setItem("zm_u_11", JSON.stringify(user));
-            render();
-          }));
-          card.appendChild(lnk("Esqueci a senha", function() { tela = "esq"; render(); }));
-          card.appendChild(document.createElement("br"));
-          var bCad = btn("Criar nova conta", function() { tela = "cad"; render(); }, "transparent", "#F5F5F7");
-          bCad.style.border = "1px solid #8A6E24";
-          card.appendChild(bCad);
-        } else if (tela === "esq") {
-          card.appendChild(el("h3", "color:#D4AF37;margin:0 0 12px;", "Recuperar Senha"));
-          var sel = el("select", "width:100%;background:#0E0E10;border:1px solid #8A6E24;border-radius:12px;padding:12px;color:#FFF;margin-bottom:10px;");
-          opt(sel, "email", "Código por E-mail");
-          opt(sel, "sms", "Código por Telefone");
-          var iC = inp("Digite seu e-mail ou telefone");
-          card.appendChild(sel);
-          card.appendChild(iC);
-          card.appendChild(btn("Enviar Código", function() {
-            var d = iC.value.trim();
-            if (!d) return alert("Informe e-mail ou telefone.");
-            pend = { t: "rec", cod: Math.floor(100000 + Math.random() * 900000).toString(), dst: d };
-            tela = "cod";
-            render();
-          }));
-          card.appendChild(lnk("Voltar", function() { tela = "login"; render(); }));
-        } else if (tela === "cad") {
-          card.appendChild(el("h3", "color:#D4AF37;margin:0 0 12px;", "Criar Conta"));
-          var cN = inp("Nome Completo");
-          var cE = inp("E-mail", "email");
-          var cF = inp("Telefone com DDD", "tel");
-          var cS = inp("Crie uma Senha", "password");
-          card.appendChild(cN);
-          card.appendChild(cE);
-          card.appendChild(cF);
-          card.appendChild(cS);
-          card.appendChild(btn("Enviar Código", function() {
-            if (!cN.value.trim() || (!cE.value.trim() && !cF.value.trim()) || !cS.value.trim()) return alert("Preencha todos os campos.");
-            pend = { t: "cad", cod: Math.floor(100000 + Math.random() * 900000).toString(), dst: cE.value.trim() || cF.value.trim(), dados: { nome: cN.value.trim(), email: cE.value.trim(), fone: cF.value.trim(), senha: cS.value.trim(), role: "cliente" } };
-            tela = "cod";
-            render();
-          }));
-          card.appendChild(lnk("Voltar", function() { tela = "login"; render(); }));
-        } else if (tela === "cod") {
-          card.appendChild(el("h3", "color:#D4AF37;margin:0 0 10px;", "Confirmação"));
-          card.appendChild(el("div", "font-size:12px;background:#000;padding:10px;border-radius:10px;margin-bottom:10px;border:1px solid #8A6E24;", "Código para " + pend.dst + ": " + pend.cod));
-          var iCod = inp("Código 6 dígitos");
-          iCod.style.textAlign = "center";
-          iCod.style.fontSize = "18px";
-          var iNs = inp("Nova Senha", "password");
-          card.appendChild(iCod);
-          if (pend.t === "rec") card.appendChild(iNs);
-          card.appendChild(btn("Confirmar", function() {
-            if (iCod.value.trim() !== pend.cod) return alert("Código incorreto!");
-            if (pend.t === "cad") {
-              db.users.push(pend.dados);
-              user = pend.dados;
-              localStorage.setItem("zm_u_11", JSON.stringify(user));
-              pend = null;
-              tela = "login";
-              save();
-            } else {
-              if (!iNs.value.trim()) return alert("Digite a nova senha.");
-              if (pend.dst.toLowerCase() === db.cfg.mail.toLowerCase()) db.cfg.pass = iNs.value.trim();
-              else {
-                var u = db.users.find(function(x) { return x.email === pend.dst || x.fone === pend.dst; });
-                if (u) u.senha = iNs.value.trim();
-              }
-              pend = null;
-              tela = "login";
-              alert("Senha alterada!");
-              save();
-            }
-          }));
-          card.appendChild(lnk("Cancelar", function() { tela = "login"; render(); }));
-        }
-
-        wrap.appendChild(card);
-        root.appendChild(wrap);
+        document.getElementById("telaAuth").style.display = "flex";
+        document.getElementById("telaApp").style.display = "none";
         return;
       }
-
+      document.getElementById("telaAuth").style.display = "none";
+      document.getElementById("telaApp").style.display = "block";
       var staff = (user.role === "admin" || user.role === "gerente" || user.role === "vendedor");
-      var appWrap = el("div", "padding-bottom:80px;");
-      var boxCss = "background:#161618;border:1px solid #8A6E24;border-radius:16px;padding:15px;margin-bottom:12px;";
+      document.getElementById("btnTopGestao").style.display = staff ? "inline-block" : "none";
+      desenharAba();
+    }
 
-      var top = el("div", "position:sticky;top:0;z-index:20;background:#0B0B0C;border-bottom:1px solid #8A6E24;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;");
-      var br = el("div", "display:flex;align-items:center;gap:8px;font-weight:800;color:#D4AF37;");
-      var tImg = el("img", "width:32px;height:32px;border-radius:8px;border:1px solid #D4AF37;background:#000;object-fit:contain;");
-      tImg.src = "logo.png";
-      br.appendChild(tImg);
-      br.appendChild(el("span", "", "ZAMAN JOIAS"));
-      top.appendChild(br);
+    function desenharAba() {
+      document.getElementById("navInicio").style.color = (aba === "inicio") ? "#D4AF37" : "#9CA3AF";
+      document.getElementById("navLoja").style.color = (aba === "loja") ? "#D4AF37" : "#9CA3AF";
+      document.getElementById("navSacola").style.color = (aba === "sacola") ? "#D4AF37" : "#9CA3AF";
+      document.getElementById("navSacola").textContent = "Sacola (" + cart.length + ")";
+      document.getElementById("navConta").style.color = (aba === "conta") ? "#D4AF37" : "#9CA3AF";
 
-      if (staff) {
-        var bG = el("button", "background:#D4AF37;color:#000;border:none;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;", "Gestão");
-        bG.onclick = function() { aba = "gestao"; render(); };
-        top.appendChild(bG);
-      }
-      appWrap.appendChild(top);
-
-      var sec = el("div", "max-width:560px;margin:0 auto;padding:16px;");
-
-      function makeCard(p) {
-        var c = el("div", "background:#161618;border:1px solid #8A6E24;border-radius:16px;overflow:hidden;");
-        var im = el("img", "width:100%;height:130px;object-fit:cover;background:#000;");
-        im.src = p.img || "logo.png";
-        var inf = el("div", "padding:10px;");
-        inf.appendChild(el("div", "font-size:10px;color:#D4AF37;font-weight:700;", p.cat + " - " + p.qtd + " un."));
-        inf.appendChild(el("div", "font-size:13px;font-weight:600;margin:4px 0 8px;", p.nome));
-        var ft = el("div", "display:flex;justify-content:space-between;align-items:center;");
-        ft.appendChild(el("strong", "color:#D4AF37;font-size:14px;", "R$ " + Number(p.preco).toFixed(2)));
-        var bA = el("button", "background:#D4AF37;color:#000;border:none;border-radius:8px;width:28px;height:28px;font-weight:800;cursor:pointer;", "+");
-        bA.onclick = function() { if (p.qtd > 0) { cart.push(p); render(); } };
-        ft.appendChild(bA);
-        inf.appendChild(ft);
-        c.appendChild(im);
-        c.appendChild(inf);
-        return c;
-      }
+      var box = document.getElementById("secConteudo");
+      box.innerHTML = "";
+      var staff = (user.role === "admin" || user.role === "gerente" || user.role === "vendedor");
 
       if (aba === "inicio") {
-        var ban = el("div", boxCss + "display:flex;justify-content:space-between;align-items:center;");
-        var bL = el("div");
-        bL.appendChild(el("div", "font-size:10px;color:#D4AF37;font-weight:700;", "COLEÇÃO OFICIAL"));
-        bL.appendChild(el("h2", "margin:4px 0;font-size:17px;", "Ouro 18k & Semijoias"));
-        var bBtn = btn("Ver Loja", function() { aba = "loja"; render(); });
-        bBtn.style.width = "auto";
-        bBtn.style.padding = "8px 14px";
-        bL.appendChild(bBtn);
-        var bIm = el("img", "width:70px;height:70px;border-radius:14px;border:1px solid #D4AF37;background:#000;object-fit:contain;");
-        bIm.src = "logo.png";
-        ban.appendChild(bL);
-        ban.appendChild(bIm);
-        sec.appendChild(ban);
-        sec.appendChild(el("h3", "font-size:15px;margin:0 0 10px;", "Destaques"));
-        if (!db.prods.length) sec.appendChild(el("div", boxCss + "text-align:center;color:#9CA3AF;font-size:13px;", "Nenhuma peça cadastrada ainda."));
-        else {
-          var gr = el("div", "display:grid;grid-template-columns:1fr 1fr;gap:10px;");
-          db.prods.slice(0, 4).forEach(function(p) { gr.appendChild(makeCard(p)); });
-          sec.appendChild(gr);
-        }
+        var bCard = el("div", "background:#161618;border:1px solid #8A6E24;border-radius:18px;padding:18px;");
+        bCard.appendChild(el("div", "color:#D4AF37;font-size:11px;font-weight:700;", "COLEÇÃO OFICIAL"));
+        bCard.appendChild(el("h2", "margin:6px 0;font-size:18px;", "Ouro 18k & Semijoias"));
+        bCard.appendChild(el("p", "color:#9CA3AF;font-size:13px;margin:0;", "Confira nosso estoque completo na aba Loja."));
+        box.appendChild(bCard);
       } else if (aba === "loja") {
-        var lista = db.prods.filter(function(p) { return (cat === "Todos" || p.cat === cat) && p.nome.toLowerCase().indexOf(busca.toLowerCase()) !== -1; });
-        sec.appendChild(el("h3", "margin:0 0 10px;", "Loja & Estoque (" + lista.length + ")"));
-        var bInp = inp("Buscar joia...", "text", busca);
-        bInp.oninput = function() { busca = bInp.value; render(); };
-        sec.appendChild(bInp);
-        var chWrap = el("div", "display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;");
-        new Array("Todos", "Ouro 18k", "Semijoias", "Alianças").forEach(function(c) {
+        box.appendChild(el("h3", "", "Loja & Estoque (" + db.prods.length + ")"));
+        if (!db.prods.length) {
+          box.appendChild(el("div", "background:#161618;border:1px solid #8A6E24;border-radius:16px;padding:20px;text-align:center;color:#9CA3AF;font-size:13px;", "Nenhuma peça cadastrada ainda."));
+        } else {
+          db.prods.forEach(function(p) {
+            var card = el("div", "background:#161618;border:1px solid #8A6E24;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;");
+            var info = el("div");
+            info.appendChild(el("div", "color:#D4AF37;font-size:11px;font-weight:700;", p.cat + " - " + p.qtd + " un."));
+            info.appendChild(el("strong", "font-size:14px;display:block;margin:3px 0;", p.nome));
+            info.appendChild(el("div", "color:#D4AF37;font-size:13px;font-weight:700;", "R$ " + Number(p.preco).toFixed(2)));
+            var bAdd = el("button", "background:#D4AF37;color:#000;border:none;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;", "+ Sacola");
+            bAdd.onclick = function() { if (p.qtd > 0) { cart.push(p); desenharAba(); } };
+            card.appendChild(info); card.appendChild(bAdd);
+            box.appendChild(card);
+          });
+        }
+      } else if (aba === "sacola") {
+        box.appendChild(el("h3", "", "Sua Sacola"));
+        if (!cart.length) {
+          box.appendChild(el("div", "background:#161618;border:1px solid #8A6E24;border-radius:16px;padding:20px;text-align:center;color:#9CA3AF;", "Sua sacola está vazia."));
+        } else {
+          var total = 0;
+          cart.forEach(function(it, idx) {
+            total += Number(it.preco);
+            var row = el("div", "background:#161618;border:1px solid #8A6E24;border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;");
+            row.appendChild(el("span", "", it.nome + " - R$ " + Number(it.preco).toFixed(2)));
+            var bRem = el("button", "background:none;border:none;color:#F87171;font-weight:700;cursor:pointer;", "Remover");
+
+              row.appendChild(bRem); box.appendChild(row);
+          });
+          var bPix = el("button", "width:100%;background:#D4AF37;color:#000;border:none;border-radius:12px;padding:13px;font-weight:700;margin-top:8px;cursor:pointer;", "GERAR PIX (R$ " + total.toFixed(2) + ")");
+          bPix.onclick = function() { pixCode = criarPix(total); desenharAba(); };
+          box.appendChild(bPix);
+          if (pixCode) {
+            var pDiv = el("div", "background:#FFF;color:#111;border-radius:16px;padding:16px;text-align:center;margin-top:12px;");
+            pDiv.appendChild(el("strong", "", "PIX Copia e Cola:"));
+            var ta = el("textarea", "width:100%;box-sizing:border-box;font-size:10px;background:#F3F4F6;color:#111;border:1px solid #CCC;padding:8px;margin:8px 0;");
+            ta.rows = 3; ta.readOnly = true; ta.value = pixCode;
+            pDiv.appendChild(ta);
+            var bCopy = el("button", "width:100%;background:#111;color:#D4AF37;border:none;border-radius:10px;padding:11px;font-weight:700;cursor:pointer;", "COPIAR CÓDIGO PIX");
+            bCopy.onclick = function() { navigator.clipboard.writeText(pixCode); alert("PIX copiado!"); };
+            pDiv.appendChild(bCopy); box.appendChild(pDiv);
+          }
+        }
+      } else if (aba === "conta") {
+        var cDiv = el("div", "background:#161618;border:1px solid #8A6E24;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;");
+        var cInfo = el("div");
+        cInfo.appendChild(el("strong", "", user.nome));
+        cInfo.appendChild(el("div", "font-size:12px;color:#9CA3AF;", user.email || user.fone));
+        var bSair = el("button", "background:#7F1D1D;color:#FCA5A5;border:none;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;", "Sair");
+        bSair.onclick = function() { user = null; localStorage.removeItem("zm_clean_usr"); showAuthBox("boxLogin"); iniciarApp(); };
+        cDiv.appendChild(cInfo); cDiv.appendChild(bSair); box.appendChild(cDiv);
+        if (staff) {
+          var bAdm = el("button", "width:100%;background:#D4AF37;color:#000;border:none;border-radius:12px;padding:13px;font-weight:700;margin-top:12px;cursor:pointer;", "ABRIR PAINEL DE GESTÃO");
+          bAdm.onclick = function() { aba = "gestao"; desenharAba(); };
+          box.appendChild(bAdm);
+        }
+      } else if (aba === "gestao") {
+        var gTop = el("div", "display:flex;gap:6px;margin-bottom:12px;");
+        var mkTab = function(id, label) {
+          var b = document.createElement("button");
+          b.textContent = label;
+          b.style.cssText = "flex:1;padding:9px;border-radius:10px;border:1px solid #8A6E24;font-size:12px;font-weight:700;cursor:pointer;background:" + (sub === id ? "#D4AF37" : "#161618") + ";color:" + (sub === id ? "#000" : "#FFF") + ";";
+          b.onclick = function() { sub = id; desenharAba(); };
+          gTop.appendChild(b);
+        };
+        mkTab("est", "Estoque"); mkTab("eq", "Equipe");
+        if (user.role === "admin") mkTab("cfg", "Engrenagem");
+        box.appendChild(gTop);
+        var cardG = el("div", "background:#161618;border:1px solid #8A6E24;border-radius:16px;padding:16px;");
+        var mkInp = function(ph, val) {
+          var i = el("input", "width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid #8A6E24;border-radius:10px;padding:10px;color:#FFF;margin-bottom:8px;");
+          i.placeholder = ph; if (val !== undefined) i.value = val; return i;
+        };
+        if (sub === "est") {
+          cardG.appendChild(el("h4", "color:#D4AF37;margin:0 0 10px;", "Cadastrar Peça"));
+          var iN = mkInp("Nome da peça"), iC = mkInp("Categoria (Ouro 18k / Semijoias / Alianças)"), iP = mkInp("Preço R$"), iQ = mkInp("Quantidade");
+          cardG.appendChild(iN); cardG.appendChild(iC); cardG.appendChild(iP); cardG.appendChild(iQ);
+          var bSal = el("button", "width:100%;background:#D4AF37;color:#000;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;", "SALVAR PEÇA");
+          bSal.onclick = function() {
+            if (!iN.value.trim() || !parseFloat(iP.value)) return alert("Preencha nome e preço.");
+            db.prods.push({ id: Date.now(), nome: iN.value.trim(), cat: iC.value.trim() || "Ouro 18k", preco: parseFloat(iP.value), qtd: parseInt(iQ.value) || 1 });
+            saveDb(); desenharAba();
+          };
+          cardG.appendChild(bSal);
+        } else if (sub === "eq") {
+          cardG.appendChild(el("h4", "color:#D4AF37;margin:0 0 10px;", "Cadastrar Vendedor"));
+          var iV = mkInp("Nome do Vendedor"); cardG.appendChild(iV);
+          var bV = el("button", "width:100%;background:#D4AF37;color:#000;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;", "SALVAR VENDEDOR");
+          bV.onclick = function() { if (!iV.value.trim()) return alert("Informe o nome."); db.vends.push({ id: Date.now(), nome: iV.value.trim() }); saveDb(); alert("Salvo!"); desenharAba(); };
+          cardG.appendChild(bV);
+        } else if (sub === "cfg") {
+          cardG.appendChild(el("h4", "color:#D4AF37;margin:0 0 10px;", "Configurações da Loja"));
+          var c1 = mkInp("Chave PIX", db.cfg.pix), c2 = mkInp("Cidade", db.cfg.cid), c3 = mkInp("WhatsApp", db.cfg.wpp), c4 = mkInp("E-mail Admin", db.cfg.mail), c5 = mkInp("Senha Admin", db.cfg.pass);
+          cardG.appendChild(c1); cardG.appendChild(c2); cardG.appendChild(c3); cardG.appendChild(c4); cardG.appendChild(c5);
+          var bCfg = el("button", "width:100%;background:#D4AF37;color:#000;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;", "SALVAR CONFIGURAÇÕES");
+          bCfg.onclick = function() { db.cfg.pix = c1.value.trim(); db.cfg.cid = c2.value.trim(); db.cfg.wpp = c3.value.trim(); db.cfg.mail = c4.value.trim(); db.cfg.pass = c5.value.trim(); saveDb(); alert("Configurações salvas!"); };
+          cardG.appendChild(bCfg);
+        }
+        box.appendChild(cardG);
+      }
+    }
+    iniciarApp();
+  </script>
+</body>
+</html>
+
+
+ 
