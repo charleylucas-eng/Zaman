@@ -9,204 +9,210 @@
   <div id="app"></div>
   <script>
     var CONTAS = [
-      { nome: 'Gerente Zaman', email: 'gerente@zaman.com.br', fone: '62900000001', senha: '123456', role: 'gerente' },
-      { nome: 'Vendedor Zaman', email: 'vendedor@zaman.com.br', fone: '62900000002', senha: '123456', role: 'vendedor' },
-      { nome: 'Cliente Teste', email: 'cliente@zaman.com.br', fone: '62900000003', senha: '123456', role: 'cliente' }
+      { nome: "Gerente Zaman", email: "gerente@zaman.com.br", fone: "62900000001", senha: "123456", role: "gerente" },
+      { nome: "Vendedor Zaman", email: "vendedor@zaman.com.br", fone: "62900000002", senha: "123456", role: "vendedor" },
+      { nome: "Cliente Teste", email: "cliente@zaman.com.br", fone: "62900000003", senha: "123456", role: "cliente" }
     ];
-    var db = JSON.parse(localStorage.getItem('zm_db')) || {
-      cfg: { pix: '45960632000135', cid: 'GOIANIA', wpp: '5562994599294', mail: 'admin@zaman.com.br', pass: '123456' },
-      users: new Array(), prods: new Array(), vends: new Array(), vendas: new Array()
-    };
-    var user = JSON.parse(localStorage.getItem('zm_usr')) || null;
-    var tela = 'login', aba = 'inicio', sub = 'est', cat = 'Todos', busca = '', cart = new Array(), pend = null, pixTxt = '';
 
-    var C = {
-      box: 'background:#161618;border:1px solid rgba(212,175,55,0.3);border-radius:18px;padding:16px;margin-bottom:12px;',
-      inp: 'width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid rgba(212,175,55,0.35);border-radius:12px;padding:12px;color:#FFF;font-size:14px;margin-bottom:10px;outline:none;',
-      btn: 'width:100%;background:linear-gradient(135deg,#D4AF37,#B0891E);color:#0B0B0C;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;',
-      out: 'width:100%;background:transparent;color:#F5F5F7;border:1px solid rgba(212,175,55,0.35);border-radius:12px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;',
-      lnk: 'background:none;border:none;color:#D4AF37;font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;display:inline-block;'
+    var db = JSON.parse(localStorage.getItem("zm_db_final")) || {
+      cfg: { pix: "45960632000135", cid: "GOIANIA", wpp: "5562994599294", mail: "admin@zaman.com.br", pass: "123456" },
+      users: [], prods: [], vends: [], vendas: []
     };
 
-    function save() { localStorage.setItem('zm_db', JSON.stringify(db)); draw(); }
+    var user = JSON.parse(localStorage.getItem("zm_usr_final")) || null;
+    var tela = "login", aba = "inicio", sub = "est", cat = "Todos", busca = "", cart = [], pend = null, pixTxt = "";
+
+    var sBox = "background:#161618;border:1px solid rgba(212,175,55,0.3);border-radius:18px;padding:16px;margin-bottom:12px;";
+    var sInp = "width:100%;box-sizing:border-box;background:#0E0E10;border:1px solid rgba(212,175,55,0.35);border-radius:12px;padding:12px;color:#FFF;font-size:14px;margin-bottom:10px;outline:none;";
+    var sBtn = "width:100%;background:linear-gradient(135deg,#D4AF37,#B0891E);color:#0B0B0C;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;text-transform:uppercase;";
+    var sOut = "width:100%;background:transparent;color:#F5F5F7;border:1px solid rgba(212,175,55,0.35);border-radius:12px;padding:11px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;";
+    var sLnk = "background:none;border:none;color:#D4AF37;font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;display:inline-block;";
+
+    function save() {
+      localStorage.setItem("zm_db_final", JSON.stringify(db));
+      draw();
+    }
+
+    function setTela(t) { tela = t; draw(); }
+    function setAba(a) { aba = a; draw(); }
+    function setSub(s) { sub = s; draw(); }
+    function setCat(c) { cat = c; draw(); }
+
     function doLogin() {
-      var u = document.getElementById('lu').value.trim().toLowerCase();
-      var p = document.getElementById('lp').value.trim();
+      var u = document.getElementById("lu").value.trim().toLowerCase();
+      var p = document.getElementById("lp").value.trim();
       if (u === db.cfg.mail.toLowerCase() && p === db.cfg.pass) {
-        user = { nome: 'Administrador Zaman', email: db.cfg.mail, role: 'admin' };
+        user = { nome: "Administrador Zaman", email: db.cfg.mail, role: "admin" };
       } else {
         var all = CONTAS.concat(db.users);
         var f = all.find(function(x) { return ((x.email && x.email.toLowerCase() === u) || x.fone === u) && x.senha === p; });
-        if (!f) return alert('Login ou senha inválidos!');
+        if (!f) return alert("Login ou senha incorretos!");
         user = f;
       }
-      localStorage.setItem('zm_usr', JSON.stringify(user));
+      localStorage.setItem("zm_usr_final", JSON.stringify(user));
       draw();
     }
+
     function doSend(t) {
       var cod = Math.floor(100000 + Math.random() * 900000).toString();
-      if (t === 'cad') {
-        var n = document.getElementById('cn').value.trim(), e = document.getElementById('ce').value.trim();
-        var f = document.getElementById('cf').value.trim(), s = document.getElementById('cs').value.trim();
-        if (!n || (!e && !f) || !s) return alert('Preencha todos os campos.');
-        pend = { t: 'cad', cod: cod, dst: e || f, d: { nome: n, email: e, fone: f, senha: s, role: 'cliente' } };
+      if (t === "cad") {
+        var n = document.getElementById("cn").value.trim();
+        var e = document.getElementById("ce").value.trim();
+        var f = document.getElementById("cf").value.trim();
+        var s = document.getElementById("cs").value.trim();
+        if (!n || (!e && !f) || !s) return alert("Preencha todos os campos.");
+        pend = { t: "cad", cod: cod, dst: e || f, d: { nome: n, email: e, fone: f, senha: s, role: "cliente" } };
       } else {
-        var d = document.getElementById('rc').value.trim();
-        if (!d) return alert('Informe seu e-mail ou telefone.');
-        pend = { t: 'rec', cod: cod, dst: d };
+        var d = document.getElementById("rc").value.trim();
+        if (!d) return alert("Informe seu e-mail ou telefone.");
+        pend = { t: "rec", cod: cod, dst: d };
       }
-      tela = 'cod'; draw();
+      tela = "cod";
+      draw();
     }
+
     function doConfirm() {
-      var dig = document.getElementById('vc').value.trim();
-      if (!pend || dig !== pend.cod) return alert('Código incorreto!');
-      if (pend.t === 'cad') {
-        db.users.push(pend.d); user = pend.d;
-        localStorage.setItem('zm_usr', JSON.stringify(user));
-        pend = null; tela = 'login'; save();
+      var dig = document.getElementById("vc").value.trim();
+      if (!pend || dig !== pend.cod) return alert("Código incorreto!");
+      if (pend.t === "cad") {
+        db.users.push(pend.d);
+        user = pend.d;
+        localStorage.setItem("zm_usr_final", JSON.stringify(user));
+        pend = null;
+        tela = "login";
+        save();
       } else {
-        var ns = document.getElementById('vns').value.trim();
-        if (!ns) return alert('Digite a nova senha.');
+        var ns = document.getElementById("vns").value.trim();
+        if (!ns) return alert("Digite a nova senha.");
         if (pend.dst.toLowerCase() === db.cfg.mail.toLowerCase()) db.cfg.pass = ns;
-        else { var u = db.users.find(function(x) { return x.email === pend.dst || x.fone === pend.dst; }); if (u) u.senha = ns; }
-        pend = null; tela = 'login'; alert('Senha redefinida!'); save();
+        else {
+          var u = db.users.find(function(x) { return x.email === pend.dst || x.fone === pend.dst; });
+          if (u) u.senha = ns;
+        }
+        pend = null;
+        tela = "login";
+        alert("Senha redefinida com sucesso!");
+        save();
       }
     }
-    function doLogout() { user = null; localStorage.removeItem('zm_usr'); tela = 'login'; draw(); }
-    function addCart(id) { var p = db.prods.find(function(x) { return x.id === id; }); if (p && p.qtd > 0) { cart.push(p); draw(); } }
+
+    function doLogout() {
+      user = null;
+      localStorage.removeItem("zm_usr_final");
+      tela = "login";
+      draw();
+    }
+
+    function addCart(id) {
+      var p = db.prods.find(function(x) { return x.id === id; });
+      if (p && p.qtd > 0) { cart.push(p); draw(); }
+    }
+
+    function remCart(i) {
+      cart.splice(i, 1);
+      pixTxt = "";
+      draw();
+    }
+
     function crc16(s) {
       var c = 0xFFFF;
-      for (var i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (var j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); }
-      return (c & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      for (var i = 0; i < s.length; i++) {
+        c ^= s.charCodeAt(i) << 8;
+        for (var j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1);
+      }
+      return (c & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
     }
+
     function makePix() {
       var tot = cart.reduce(function(a, b) { return a + Number(b.preco); }, 0);
-      var f = function(i, v) { return i + v.length.toString().padStart(2, '0') + v; };
-      var m = f('26', f('00', 'br.gov.bcb.pix') + f('01', db.cfg.pix.trim()));
-      var b = '000201' + m + f('52', '0000') + f('53', '986') + f('54', tot.toFixed(2)) + f('58', 'BR') + f('59', 'ZAMAN JOIAS LTDA') + f('60', db.cfg.cid.substring(0, 15).toUpperCase()) + f('62', f('05', 'ZAMANJOIAS')) + '6304';
-      pixTxt = b + crc16(b); draw();
+      var f = function(i, v) { return i + v.length.toString().padStart(2, "0") + v; };
+      var m = f("26", f("00", "br.gov.bcb.pix") + f("01", db.cfg.pix.trim()));
+      var b = "000201" + m + f("52", "0000") + f("53", "986") + f("54", tot.toFixed(2)) + f("58", "BR") + f("59", "ZAMAN JOIAS LTDA") + f("60", db.cfg.cid.substring(0, 15).toUpperCase()) + f("62", f("05", "ZAMANJOIAS")) + "6304";
+      pixTxt = b + crc16(b);
+      draw();
     }
-    function copyPix() { navigator.clipboard.writeText(pixTxt); alert('Código PIX copiado!'); }
+
+    function copyPix() {
+      navigator.clipboard.writeText(pixTxt);
+      alert("Código PIX copiado!");
+    }
+
     function sendWpp() {
       var tot = cart.reduce(function(a, b) { return a + Number(b.preco); }, 0);
-      var v = document.getElementById('sv').value, pc = cart.map(function(x) { return x.nome; }).join(', ');
-      cart.forEach(function(it) { var p = db.prods.find(function(x) { return x.id === it.id; }); if (p && p.qtd > 0) p.qtd -= 1; });
-      db.vendas.unshift({ id: 'ZJ-' + Math.floor(10000 + Math.random() * 90000), data: new Date().toLocaleDateString('pt-BR'), cli: user.nome, vend: v, pc: pc, val: tot, st: 'Aguardando Comprovante' });
-      cart = new Array(); pixTxt = ''; save();
-      window.open('https://wa.me' + db.cfg.wpp + '?text=' + encodeURIComponent('Olá Zaman Joias! Pedido PIX R$ ' + tot.toFixed(2) + '\nCliente: ' + user.nome + '\nPeças: ' + pc), '_blank');
+      var v = document.getElementById("sv").value;
+      var pc = cart.map(function(x) { return x.nome; }).join(", ");
+      cart.forEach(function(it) {
+        var p = db.prods.find(function(x) { return x.id === it.id; });
+        if (p && p.qtd > 0) p.qtd -= 1;
+      });
+      db.vendas.unshift({
+        id: "ZJ-" + Math.floor(10000 + Math.random() * 90000),
+        data: new Date().toLocaleDateString("pt-BR"),
+        cli: user.nome, vend: v, pc: pc, val: tot, st: "Aguardando Comprovante"
+      });
+      cart = [];
+      pixTxt = "";
+      save();
+      window.open("https://wa.me" + db.cfg.wpp + "?text=" + encodeURIComponent("Olá Zaman Joias! Pedido PIX R$ " + tot.toFixed(2) + "\nCliente: " + user.nome + "\nPeças: " + pc), "_blank");
     }
+
     function addProd() {
-      var n = document.getElementById('pn').value.trim(), c = document.getElementById('pc').value;
-      var p = parseFloat(document.getElementById('pp').value), q = parseInt(document.getElementById('pq').value) || 1;
-      var im = document.getElementById('pi').value.trim();
-      if (!n || !p) return alert('Preencha nome e preço.');
-      db.prods.push({ id: Date.now(), nome: n, cat: c, preco: p, qtd: q, img: im }); save();
+      var n = document.getElementById("pn").value.trim();
+      var c = document.getElementById("pc").value;
+      var p = parseFloat(document.getElementById("pp").value);
+      var q = parseInt(document.getElementById("pq").value) || 1;
+      var im = document.getElementById("pi").value.trim();
+      if (!n || !p) return alert("Preencha nome e preço.");
+      db.prods.push({ id: Date.now(), nome: n, cat: c, preco: p, qtd: q, img: im });
+      save();
     }
+
+    function delProd(i) {
+      db.prods.splice(i, 1);
+      save();
+    }
+
     function addVend() {
-      var n = document.getElementById('vn').value.trim(), nv = document.getElementById('vl').value;
-      var cm = parseFloat(document.getElementById('vm').value) || 5;
-      if (!n) return alert('Informe o nome.');
-      db.vends.push({ id: Date.now(), nome: n, nivel: nv, com: cm }); save();
+      var n = document.getElementById("vn").value.trim();
+      var nv = document.getElementById("vl").value;
+      var cm = parseFloat(document.getElementById("vm").value) || 5;
+      if (!n) return alert("Informe o nome.");
+      db.vends.push({ id: Date.now(), nome: n, nivel: nv, com: cm });
+      save();
     }
+
     function saveCfg() {
-      db.cfg.pix = document.getElementById('cp').value.trim(); db.cfg.cid = document.getElementById('cc').value.trim();
-      db.cfg.wpp = document.getElementById('cw').value.trim(); db.cfg.mail = document.getElementById('cm').value.trim();
-      db.cfg.pass = document.getElementById('cs').value.trim(); save(); alert('Configurações salvas!');
+      db.cfg.pix = document.getElementById("cp").value.trim();
+      db.cfg.cid = document.getElementById("cc").value.trim();
+      db.cfg.wpp = document.getElementById("cw").value.trim();
+      db.cfg.mail = document.getElementById("cm").value.trim();
+      db.cfg.pass = document.getElementById("cs").value.trim();
+      save();
+      alert("Configurações salvas!");
     }
+
     function draw() {
-      var el = document.getElementById('app');
+      var el = document.getElementById("app");
       if (!user) {
-        var h = '';
-        if (tela === 'login') {
-          h = '<input id="lu" style="' + C.inp + '" placeholder="Login (E-mail ou Telefone)" />' +
-              '<input id="lp" type="password" style="' + C.inp + '" placeholder="Senha" />' +
-              '<button onclick="doLogin()" style="' + C.btn + '">Entrar</button>' +
-              '<button onclick="tela=\'esq\';draw()" style="' + C.lnk + '">Esqueci a senha</button>' +
-              '<button onclick="tela=\'cad\';draw()" style="' + C.out + '">Criar nova conta</button>';
-        } else if (tela === 'esq') {
+        var h = "";
+        if (tela === "login") {
+          h = '<input id="lu" style="' + sInp + '" placeholder="Login (E-mail ou Telefone)" />' +
+              '<input id="lp" type="password" style="' + sInp + '" placeholder="Senha" />' +
+              '<button onclick="doLogin()" style="' + sBtn + '">Entrar</button>' +
+              '<button onclick="setTela(\'esq\')" style="' + sLnk + '">Esqueci a senha</button>' +
+              '<button onclick="setTela(\'cad\')" style="' + sOut + '">Criar nova conta</button>';
+        } else if (tela === "esq") {
           h = '<h3 style="color:#D4AF37;margin-top:0">Recuperar Senha</h3>' +
-              '<select style="' + C.inp + '"><option>Código por E-mail</option><option>Código por Telefone</option></select>' +
-              '<input id="rc" style="' + C.inp + '" placeholder="E-mail ou telefone" />' +
-              '<button onclick="doSend(\'rec\')" style="' + C.btn + '">Enviar Código</button>' +
-              '<button onclick="tela=\'login\';draw()" style="' + C.lnk + '">← Voltar</button>';
-        } else if (tela === 'cad') {
+              '<select style="' + sInp + '"><option>Código por E-mail</option><option>Código por Telefone</option></select>' +
+              '<input id="rc" style="' + sInp + '" placeholder="E-mail ou telefone" />' +
+              '<button onclick="doSend(\'rec\')" style="' + sBtn + '">Enviar Código</button>' +
+              '<button onclick="setTela(\'login\')" style="' + sLnk + '">← Voltar</button>';
+        } else if (tela === "cad") {
           h = '<h3 style="color:#D4AF37;margin-top:0">Criar Conta</h3>' +
-              '<input id="cn" style="' + C.inp + '" placeholder="Nome Completo" />' +
-              '<input id="ce" style="' + C.inp + '" placeholder="E-mail" />' +
-              '<input id="cf" style="' + C.inp + '" placeholder="Telefone com DDD" />' +
-              '<input id="cs" type="password" style="' + C.inp + '" placeholder="Crie uma Senha" />' +
-              '<button onclick="doSend(\'cad\')" style="' + C.btn + '">Enviar Código</button>' +
-              '<button onclick="tela=\'login\';draw()" style="' + C.lnk + '">← Voltar</button>';
-        } else if (tela === 'cod') {
-          h = '<h3 style="color:#D4AF37;margin-top:0">Confirmação</h3>' +
-              '<p style="font-size:12px;background:#000;padding:10px;border-radius:10px">Código enviado para <b>' + pend.dst + '</b><br><span style="color:#D4AF37">Código: ' + pend.cod + '</span></p>' +
-              '<input id="vc" maxlength="6" style="' + C.inp + ';text-align:center;font-size:18px;letter-spacing:3px;font-weight:700" placeholder="000000" />' +
-              (pend.t === 'rec' ? '<input id="vns" type="password" style="' + C.inp + '" placeholder="Nova Senha" />' : '') +
-              '<button onclick="doConfirm()" style="' + C.btn + '">Confirmar</button>' +
-              '<button onclick="tela=\'login\';draw()" style="' + C.lnk + '">Cancelar</button>';
-        }
-        el.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#1F1A0D 0%,#0B0B0C 70%)"><div style="width:100%;max-width:360px;background:#161618;border:1px solid rgba(212,175,55,0.3);border-radius:24px;padding:28px 22px;text-align:center"><img src="logo.png" style="width:110px;height:110px;object-fit:contain;border-radius:20px;border:2px solid #D4AF37;background:#000;margin:0 auto 20px;display:block;padding:6px" />' + h + '</div></div>';
-        return;
-      }
-
-      var staff = (user.role === 'admin' || user.role === 'gerente' || user.role === 'vendedor');
-      var list = db.prods.filter(function(p) { return (cat === 'Todos' || p.cat === cat) && p.nome.toLowerCase().indexOf(busca.toLowerCase()) !== -1; });
-      var mkCard = function(p) {
-        return '<div style="background:#161618;border:1px solid rgba(212,175,55,0.25);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between"><img src="' + (p.img || 'logo.png') + '" style="width:100%;height:130px;object-fit:cover;background:#000" /><div style="padding:10px"><div style="font-size:10px;color:#D4AF37;font-weight:700">' + p.cat + ' • ' + p.qtd + ' un.</div><div style="font-size:13px;font-weight:600;margin:4px 0 8px">' + p.nome + '</div><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#D4AF37">R$ ' + Number(p.preco).toFixed(2) + '</strong><button onclick="addCart(' + p.id + ')" style="background:#D4AF37;border:none;border-radius:8px;width:28px;height:28px;font-weight:800;cursor:pointer">+</button></div></div></div>';
-      };
-
-      var b = '';
-      if (aba === 'inicio') {
-        b = '<div style="' + C.box + ';display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#1E1A10,#121214)"><div><span style="font-size:10px;color:#D4AF37;font-weight:700">COLEÇÃO OFICIAL</span><h2 style="margin:4px 0;font-size:17px">Ouro 18k & Semijoias</h2><button onclick="aba=\'loja\';draw()" style="' + C.btn + ';width:auto;padding:8px 14px;font-size:12px">Ver Loja</button></div><img src="logo.png" style="width:70px;height:70px;border-radius:14px;border:1px solid #D4AF37;background:#000;object-fit:contain" /></div><h3 style="font-size:15px;margin-bottom:10px">Destaques</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + (db.prods.length ? db.prods.slice(0, 4).map(mkCard).join('') : '<div style="' + C.box + ';grid-column:1/-1;text-align:center;color:#9CA3AF">Nenhuma peça cadastrada ainda.</div>') + '</div>';
-      } else if (aba === 'loja') {
-        var cats = ['Todos', 'Ouro 18k', 'Semijoias', 'Alianças'].map(function(c) { return '<button onclick="cat=\'' + c + '\';draw()" style="background:' + (cat === c ? '#D4AF37' : '#161618') + ';color:' + (cat === c ? '#000' : '#FFF') + ';border:1px solid rgba(212,175,55,0.3);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap">' + c + '</button>'; }).join('');
-        b = '<h3 style="margin-top:0">Loja & Estoque (' + list.length + ')</h3><input value="' + busca + '" oninput="busca=this.value;draw()" style="' + C.inp + '" placeholder="Buscar joia..." /><div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px">' + cats + '</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' + (list.length ? list.map(mkCard).join('') : '<div style="' + C.box + ';grid-column:1/-1;text-align:center;color:#9CA3AF">Nenhuma peça encontrada.</div>') + '</div>';
-      } else if (aba === 'sacola') {
-        var tot = cart.reduce(function(a, x) { return a + Number(x.preco); }, 0);
-        if (!cart.length) b = '<h3 style="margin-top:0">Sua Sacola</h3><div style="' + C.box + ';text-align:center;color:#9CA3AF">Sacola vazia.</div>';
-        else {
-          var its = cart.map(function(x, i) { return '<div style="' + C.box + ';display:flex;justify-content:space-between;align-items:center"><div><strong>' + x.nome + '</strong><div style="color:#D4AF37;font-size:12px">R$ ' + Number(x.preco).toFixed(2) + '</div></div><button onclick="cart.splice(' + i + ',1);pixTxt=\'\';draw()" style="background:none;border:none;color:#F87171;font-weight:700">Remover</button></div>'; }).join('');
-          var vopts = '<option value="Compra Direta">Compra Direta</option>' + db.vends.map(function(v) { return '<option value="' + v.nome + '">' + v.nome + '</option>'; }).join('');
-          var pbox = pixTxt ? '<div style="background:#FFF;color:#111;border-radius:16px;padding:16px;text-align:center;margin-top:12px"><strong>Escaneie o QR Code</strong><img src="https://qrserver.com' + encodeURIComponent(pixTxt) + '" style="width:180px;height:180px;margin:8px auto;display:block" /><textarea rows="2" readonly style="' + C.inp + ';background:#F3F4F6;color:#111;font-size:10px">' + pixTxt + '</textarea><button onclick="copyPix()" style="' + C.btn + ';background:#111;color:#D4AF37;margin-bottom:8px">Copiar PIX</button><button onclick="sendWpp()" style="' + C.btn + ';background:#059669;color:#FFF">Já paguei! Enviar Comprovante</button></div>' : '';
-          b = '<h3 style="margin-top:0">Sua Sacola</h3>' + its + '<div style="' + C.box + '"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>Total:</strong><strong style="color:#D4AF37;font-size:18px">R$ ' + tot.toFixed(2) + '</strong></div><select id="sv" style="' + C.inp + '">' + vopts + '</select><button onclick="makePix()" style="' + C.btn + '">Gerar QR Code PIX</button>' + pbox + '</div>';
-        }
-      }       } else if (aba === 'conta') {
-        var meus = db.vendas.filter(function(v) { return v.cli === user.nome; });
-        var phtml = meus.length ? meus.map(function(m) { return '<div style="padding:8px 0;border-bottom:1px solid rgba(212,175,55,0.2)"><b>' + m.id + '</b> - R$ ' + m.val.toFixed(2) + '<br>' + m.pecas + '</div>'; }).join('') : 'Nenhum pedido.';
-        var btnAdm = staff ? '<button onclick="aba=\'gestao\';draw()" style="' + C.btn + ';margin-bottom:12px">⚙ Abrir Painel de Gestão</button>' : '';
-        b = '<h3 style="margin-top:0">Minha Conta</h3><div style="' + C.box + ';display:flex;justify-content:space-between;align-items:center"><div><strong>' + user.nome + '</strong><div style="font-size:12px;color:#9CA3AF">' + (user.email || user.fone) + '</div></div><button onclick="doLogout()" style="background:#7F1D1D;color:#FCA5A5;border:none;border-radius:8px;padding:7px 12px;font-weight:700">Sair</button></div>' + btnAdm + '<div style="' + C.box + '"><strong style="color:#D4AF37">Meus Pedidos</strong><div style="font-size:12px;color:#9CA3AF;margin-top:8px">' + phtml + '</div></div>';
-      } else if (aba === 'gestao') {
-        var fat = db.vendas.reduce(function(a, x) { return a + x.val; }, 0);
-        var est = db.prods.reduce(function(a, x) { return a + x.qtd; }, 0);
-        var sh = '';
-        if (sub === 'est') {
-          var lpe = db.prods.map(function(p, i) { return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(212,175,55,0.2)"><span>' + p.nome + ' (' + p.qtd + ' un.)</span><button onclick="db.prods.splice(' + i + ',1);save()" style="background:none;border:none;color:#F87171">Excluir</button></div>'; }).join('');
-          sh = '<h4 style="color:#D4AF37;margin-top:0">Cadastrar Joia</h4><input id="pn" style="' + C.inp + '" placeholder="Nome da peça" /><select id="pc" style="' + C.inp + '"><option>Ouro 18k</option><option>Semijoias</option><option>Alianças</option></select><input id="pp" type="number" style="' + C.inp + '" placeholder="Preço R$" /><input id="pq" type="number" style="' + C.inp + '" placeholder="Quantidade" /><input id="pi" style="' + C.inp + '" placeholder="URL da foto (opcional)" /><button onclick="addProd()" style="' + C.btn + '">+ Salvar</button><div style="margin-top:12px;font-size:12px">' + lpe + '</div>';
-        } else if (sub === 'ven') {
-          var lve = db.vendas.map(function(v) { return '<div style="padding:8px 0;border-bottom:1px solid rgba(212,175,55,0.2)"><b>' + v.cli + '</b> - R$ ' + v.val.toFixed(2) + ' (' + v.st + ')</div>'; }).join('');
-          sh = '<h4 style="color:#D4AF37;margin-top:0">Vendas</h4><div style="font-size:12px;color:#9CA3AF">' + (lve || 'Nenhuma venda.') + '</div>';
-        } else if (sub === 'equipe') {
-          var lvd = db.vends.map(function(v) { return '<div style="padding:8px 0;border-bottom:1px solid rgba(212,175,55,0.2)">' + v.nome + ' (' + v.nivel + ') - ' + v.com + '%</div>'; }).join('');
-          sh = '<h4 style="color:#D4AF37;margin-top:0">Vendedores</h4><input id="vn" style="' + C.inp + '" placeholder="Nome" /><select id="vl" style="' + C.inp + '"><option>Gerente</option><option>Vendedor</option></select><input id="vm" type="number" style="' + C.inp + '" placeholder="% Comissão" /><button onclick="addVend()" style="' + C.btn + '">+ Cadastrar</button><div style="margin-top:12px;font-size:12px">' + lvd + '</div>';
-        } else if (sub === 'cfg') {
-          sh = '<h4 style="color:#D4AF37;margin-top:0">⚙ Configurações da Loja</h4><input id="cp" value="' + db.cfg.pix + '" style="' + C.inp + '" placeholder="Chave PIX" /><input id="cc" value="' + db.cfg.cid + '" style="' + C.inp + '" placeholder="Cidade" /><input id="cw" value="' + db.cfg.wpp + '" style="' + C.inp + '" placeholder="WhatsApp" /><input id="cm" value="' + db.cfg.mail + '" style="' + C.inp + '" placeholder="E-mail Admin" /><input id="cs" value="' + db.cfg.pass + '" style="' + C.inp + '" placeholder="Senha Admin" /><button onclick="saveCfg()" style="' + C.btn + '">Salvar Configurações</button>';
-        }
-        var t1 = '<button onclick="sub=\'est\';draw()" style="background:' + (sub==='est'?'#D4AF37':'#161618') + ';color:' + (sub==='est'?'#000':'#FFF') + ';border:1px solid rgba(212,175,55,0.3);padding:7px 12px;border-radius:16px;font-size:12px;font-weight:600">📦 Estoque</button>';
-        var t2 = '<button onclick="sub=\'ven\';draw()" style="background:' + (sub==='ven'?'#D4AF37':'#161618') + ';color:' + (sub==='ven'?'#000':'#FFF') + ';border:1px solid rgba(212,175,55,0.3);padding:7px 12px;border-radius:16px;font-size:12px;font-weight:600">💰 Vendas</button>';
-        var t3 = '<button onclick="sub=\'equipe\';draw()" style="background:' + (sub==='equipe'?'#D4AF37':'#161618') + ';color:' + (sub==='equipe'?'#000':'#FFF') + ';border:1px solid rgba(212,175,55,0.3);padding:7px 12px;border-radius:16px;font-size:12px;font-weight:600">🏅 Equipe</button>';
-        var t4 = user.role === 'admin' ? '<button onclick="sub=\'cfg\';draw()" style="background:' + (sub==='cfg'?'#D4AF37':'#161618') + ';color:' + (sub==='cfg'?'#000':'#FFF') + ';border:1px solid rgba(212,175,55,0.3);padding:7px 12px;border-radius:16px;font-size:12px;font-weight:600">⚙ Engrenagem</button>' : '';
-        b = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">Painel Gestão</h3><button onclick="aba=\'inicio\';draw()" style="background:#27272A;color:#FFF;border:none;border-radius:8px;padding:6px 12px">Voltar</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><div style="' + C.box + ';margin:0"><span style="font-size:11px;color:#9CA3AF">Faturamento</span><h3 style="color:#D4AF37;margin:4px 0 0">R$ ' + fat.toFixed(2) + '</h3></div><div style="' + C.box + ';margin:0"><span style="font-size:11px;color:#9CA3AF">Estoque</span><h3 style="margin:4px 0 0">' + est + '</h3></div></div><div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px">' + t1 + t2 + t3 + t4 + '</div><div style="' + C.box + '">' + sh + '</div>';
-      }
-
-      var n1 = '<button onclick="aba=\'inicio\';draw()" style="background:none;border:none;color:' + (aba==='inicio'?'#D4AF37':'#9CA3AF') + ';font-size:11px;font-weight:600">🏠<br>Início</button>';
-      var n2 = '<button onclick="aba=\'loja\';draw()" style="background:none;border:none;color:' + (aba==='loja'?'#D4AF37':'#9CA3AF') + ';font-size:11px;font-weight:600">💎<br>Loja</button>';
-      var n3 = '<button onclick="aba=\'sacola\';draw()" style="background:none;border:none;color:' + (aba==='sacola'?'#D4AF37':'#9CA3AF') + ';font-size:11px;font-weight:600">🛍️<br>Sacola (' + cart.length + ')</button>';
-      var n4 = '<button onclick="aba=\'conta\';draw()" style="background:none;border:none;color:' + (aba==='conta'?'#D4AF37':'#9CA3AF') + ';font-size:11px;font-weight:600">👤<br>Conta</button>';
-      var topBtn = staff ? '<button onclick="aba=\'gestao\';draw()" style="background:#D4AF37;color:#000;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700">⚙ Gestão</button>' : '';
-
-      el.innerHTML = '<div style="padding-bottom:75px"><div style="position:sticky;top:0;background:rgba(11,11,12,0.95);border-bottom:1px solid rgba(212,175,55,0.3);padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:8px;font-weight:800;color:#D4AF37"><img src="logo.png" style="width:32px;height:32px;border-radius:8px;border:1px solid #D4AF37;background:#000;object-fit:contain" />ZAMAN JOIAS</div><div style="display:flex;gap:8px;align-items:center"><a href="https://instagram.com" target="_blank" style="color:#D4AF37;font-size:12px;text-decoration:none;font-weight:700">@zamanjoias</a>' + topBtn + '</div></div><div style="max-width:540px;margin:0 auto;padding:16px">' + b + '</div><div style="position:fixed;bottom:0;left:0;right:0;background:#111113;border-top:1px solid rgba(212,175,55,0.3);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0">' + n1 + n2 + n3 + n4 + '</div></div>';
-    }
-    draw();
-  </script>
-</body>
-</html>
+              '<input id="cn" style="' + sInp + '" placeholder="Nome Completo" />' +
+              '<input id="ce" style="' + sInp + '" placeholder="E-mail" />' +
+              '<input id="cf" style="' + sInp + '" placeholder="Telefone com DDD" />' +
+              '<input id="cs" type="password" style="' + sInp + '" placeholder="Crie uma Senha" />' +
+              '<button onclick="doSend(\'cad\')" style="' + sBtn + '">Enviar Código</button>' +
+              '<button onclick="setTela(\'login\')" style="' + sLnk + '">← Voltar</button>';
+        } else if (tela === "cod") {
